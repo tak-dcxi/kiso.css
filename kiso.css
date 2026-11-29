@@ -5,10 +5,12 @@
 // ====================================================== */
 *,
 ::before,
-::after {
+::after,
+::backdrop {
   /*
   * Includes `padding` and `border` in the element's specified dimensions.
   * It is highly recommended to set `box-sizing: border-box;` by default, as it makes styling much easier, especially when specifying `width: 100%;`.
+  * The universal selector does not match pseudo-elements and `box-sizing` is not inherited, so pseudo-elements are listed explicitly.
   */
   box-sizing: border-box;
 }
@@ -217,8 +219,14 @@
 }
 
 :where(time) {
-  /* Set to `no-autospace` because date notations in typography do not include spaces. */
+  /*
+  * In date notations, no space is conventionally inserted between ideographs and numerals (e.g. `2026年11月`),
+  * so only the spacing between ideographs and letters is kept.
+  * In browsers that do not support `ideograph-alpha`, the second declaration is ignored and `normal` is inherited from `:root`,
+  * so `no-autospace` is declared first as a fallback.
+  */
   text-autospace: no-autospace;
+  text-autospace: ideograph-alpha;
 }
 
 @media (forced-colors: active) {
@@ -376,7 +384,8 @@
 ) {
   /*
   * Certain input types need to maintain left alignment even in right-to-left (RTL) languages.
-  * However, this only applies when the value is not empty, as the placeholder should be right-aligned.
+  * However, this does not apply while a placeholder is shown, as the placeholder should be right-aligned.
+  * Note that inputs without a `placeholder` attribute are always set to `ltr`, even when they are empty.
   * @see https://rtlstyling.com/posts/rtl-styling#form-inputs
   */
   direction: ltr;
@@ -476,6 +485,14 @@
 /* ======================================================
 //  MARK: Interactive elements
 // ====================================================== */
+::details-content {
+  /*
+  * The universal selector does not match pseudo-elements and `box-sizing` is not inherited, so it is specified here.
+  * This is not grouped with the universal rule because browsers that do not support `::details-content` would discard the entire selector list.
+  */
+  box-sizing: border-box;
+}
+
 :where(summary) {
   /* The default triangle marker is often unnecessary, so it is disabled. */
   list-style-type: "";
@@ -485,7 +502,7 @@
 }
 
 :where(summary)::-webkit-details-marker {
-  /* In Safari versions earlier than 18.4 (released in April 2025), a triangle icon is displayed using the -webkit-details-marker CSS pseudo-element, so it should be removed. */
+  /* In Safari versions earlier than 18.4 (released in March 2025), a triangle icon is displayed using the -webkit-details-marker CSS pseudo-element, so it should be removed. */
   display: none;
 }
 
@@ -501,10 +518,14 @@
   border: unset;
 }
 
-:where(dialog:not([open], [popover]), [popover]:not(:popover-open)) {
+:where(
+  dialog:not([open], [popover]),
+  [popover]:not(:popover-open, dialog[open])
+) {
   /*
   * These elements can be easily displayed by explicitly setting their `display` property.
   * To prevent them from appearing when not in an open state, they are forcibly hidden.
+  * As in the UA stylesheet, `dialog[open]` is excluded so that a `<dialog popover>` opened with `showModal()` or `show()` stays visible.
   */
   display: none !important;
 }
