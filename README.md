@@ -12,7 +12,7 @@ kiso.css provides better defaults for modern web development. It standardizes br
 - 🇯🇵 **Optimized for Japanese**: Provides beautiful typography for Japanese text out-of-the-box.
 - ♿ **Accessibility First**: Ensures accessible web design, including WCAG-compliant focus styles and forced color mode support.
 - 🪶 **Minimal & Sensible**: Resets only what's necessary, preserving useful browser defaults and avoiding destructive styles.
-- 🔧 **Zero Specificity**: All rules use the `:where()` selector for easy overriding without specificity conflicts.
+- 🔧 **Zero Specificity**: Almost all rules use the `:where()` selector for easy overriding without specificity conflicts.
 - 🎯 **Modern CSS**: Utilizes modern CSS properties like `text-wrap: pretty` and `scrollbar-gutter: stable`.
 - 🌏 **Multilingual Ready**: Designed with consideration for Japanese, English, and RTL languages.
 
@@ -70,11 +70,11 @@ We avoid "over-resetting." Useful UA styles like `font-weight` on headings, `pad
 
 ## Contributing
 
-Feedback and contributions are welcome\! Please feel free to open an [Issue](https://github.com/tak-dcxi/kiso.css/issues) or a [Pull Request](https://github.com/tak-dcxi/kiso.css/pulls).
+Feedback and contributions are welcome! Please feel free to open an [Issue](https://github.com/tak-dcxi/kiso.css/issues) or a [Pull Request](https://github.com/tak-dcxi/kiso.css/pulls).
 
 ## License
 
-kiso.css is available under the [MIT License](https://www.google.com/search?q=./LICENSE).
+kiso.css is available under the [MIT License](./LICENSE).
 
 ---
 
