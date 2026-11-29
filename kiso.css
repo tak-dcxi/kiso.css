@@ -160,7 +160,7 @@
 
 @media print {
   :where(pre) {
-    /* Prevent text wrapping in print media. */
+    /* Allow long lines to wrap in print media so that they are not cut off at the page edge. */
     text-wrap-mode: unset;
   }
 }
