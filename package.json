@@ -6,7 +6,6 @@
   "style": "kiso.css",
   "files": [
     "kiso.css",
-    "kiso.min.css",
     "LICENSE",
     "README.md"
   ],
